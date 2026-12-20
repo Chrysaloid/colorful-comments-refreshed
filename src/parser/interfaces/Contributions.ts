@@ -9,6 +9,8 @@ export interface Contributions
     strikethrough: boolean;
     backgroundColor: string;
     isRegex?: boolean;
+    bold?: boolean;
+    italic?: boolean;
     overviewRulerColor?: string;
     overviewRulerLane?: string;
     textDecoration?: string;

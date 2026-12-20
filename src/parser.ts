@@ -407,6 +407,12 @@ export class Parser
     for (let item of items)
     {
       let options: vscode.DecorationRenderOptions = { color: item.color, backgroundColor: item.backgroundColor };
+      if (item.bold) {
+        options.fontWeight = "bold";
+      }
+      if (item.italic) {
+        options.fontStyle = "italic";
+      }
       // Optional CSS values, passed to VS Code as written
       if (item.textDecoration) {
         options.textDecoration = item.textDecoration;
