@@ -160,6 +160,7 @@ language:
   rust: *c_delim
   scala: *c_delim
   scss: *c_delim
+  st: *c_delim # Structured Text / Siemens SCL, see https://github.com/Serhioromano/vscode-st
   stylus: *c_delim
   swift: *c_delim
   verilog: *c_delim
@@ -196,6 +197,7 @@ language:
   sql: *sql_delim
   # $ multiline
   lua: *lua_format
+  luau: *lua_format # see https://github.com/JohnnyMorganz/luau-lsp
   elm: *haskell_elm_format
   haskell: *haskell_elm_format
   # * " delimiters

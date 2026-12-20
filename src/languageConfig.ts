@@ -314,6 +314,17 @@ export const doc: Config = {
             ],
             "highlightJSDoc": false
         },
+        "st": {
+            "supportedLanguage": true,
+            "ignoreFirstLine": false,
+            "isPlainText": false,
+            "commentFormat": [
+                "//",
+                "/*",
+                "*/"
+            ],
+            "highlightJSDoc": false
+        },
         "stylus": {
             "supportedLanguage": true,
             "ignoreFirstLine": false,
@@ -537,6 +548,16 @@ export const doc: Config = {
             ]
         },
         "lua": {
+            "supportedLanguage": true,
+            "ignoreFirstLine": false,
+            "isPlainText": false,
+            "commentFormat": [
+                "--",
+                "--[[",
+                "]]"
+            ]
+        },
+        "luau": {
             "supportedLanguage": true,
             "ignoreFirstLine": false,
             "isPlainText": false,

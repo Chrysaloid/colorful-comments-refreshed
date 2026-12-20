@@ -47,6 +47,7 @@ activationEvents:
   - onLanguage:rust
   - onLanguage:scala
   - onLanguage:scss
+  - onLanguage:st
   - onLanguage:stylus
   - onLanguage:swift
   - onLanguage:verilog
@@ -76,6 +77,7 @@ activationEvents:
   - onLanguage:plsql
   - onLanguage:sql
   - onLanguage:lua
+  - onLanguage:luau
   - onLanguage:elm
   - onLanguage:haskell
   - onLanguage:diagram

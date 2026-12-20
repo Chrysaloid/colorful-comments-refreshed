@@ -55,6 +55,7 @@ The following language identifiers are supported (normalized, unique, sorted):
 - less
 - lisp
 - lua
+- luau
 - makefile
 - markdown
 - markdown_latex_combined
@@ -90,6 +91,7 @@ The following language identifiers are supported (normalized, unique, sorted):
 - shellscript
 - snakemake
 - sql
+- st
 - stata
 - stylus
 - svelte
