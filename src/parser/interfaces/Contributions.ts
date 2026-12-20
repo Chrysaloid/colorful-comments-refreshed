@@ -9,5 +9,10 @@ export interface Contributions
     strikethrough: boolean;
     backgroundColor: string;
     isRegex?: boolean;
+    overviewRulerColor?: string;
+    overviewRulerLane?: string;
+    textDecoration?: string;
+    border?: string;
+    borderRadius?: string;
   }];
 }

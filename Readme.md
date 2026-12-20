@@ -43,8 +43,40 @@ Each entry in `tags` accepts:
   "strikethrough": false,
   "bold": false,
   "italic": false,
-  "isRegex": false                  // treat tag as a regular expression (see below)
+  "isRegex": false,                 // treat tag as a regular expression (see below)
+  "textDecoration": "underline",    // optional CSS values, see below
+  "border": "1px solid #FF2D00",
+  "borderRadius": "3px",
+  "overviewRulerColor": "#FF2D00",  // optional mark beside the scrollbar
+  "overviewRulerLane": "right"      // left, center, right or full
 }
+```
+
+Changes to the tags apply as soon as the settings are saved, without reloading the window.
+
+### Text decorations, borders and the overview ruler
+
+Each tag also accepts these optional settings, written as CSS values:
+
+| Setting | What it does | Example values |
+|---|---|---|
+| `textDecoration` | Draws lines under, over or through the text | `"underline"`, `"underline wavy #FF2D00"`, `"overline dotted"` |
+| `border` | Draws a box around the comment: width, style, colour | `"1px solid #5D8584"`, `"2px dashed #FF8C00"` |
+| `borderRadius` | Rounds the corners of the border or background | `"3px"`, `"8px"` |
+
+When `strikethrough` is `true`, the line through the text is added to your `textDecoration`, and
+shares its style and colour.
+
+`overviewRulerColor` also marks the tag's comments in the overview ruler, beside the scrollbar;
+`overviewRulerLane` positions that mark: `"left"`, `"center"`, `"right"` or `"full"`.
+
+```json
+"colorful-comments-refreshed.tags": [
+  { "tag": "!",  "color": "#FF2D00", "backgroundColor": "#FF2D0022", "border": "1px solid #FF2D00", "borderRadius": "3px" },
+  { "tag": "?",  "color": "#0076FF", "textDecoration": "underline wavy #0076FF" },
+  { "tag": "//", "color": "#474747", "strikethrough": true, "textDecoration": "underline dotted" },
+  { "tag": "*",  "color": "#28FF00", "overviewRulerColor": "#28FF00", "overviewRulerLane": "left" }
+]
 ```
 
 ### Regex tags ✨ *new*

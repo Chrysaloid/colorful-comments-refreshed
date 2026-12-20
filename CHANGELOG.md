@@ -1,5 +1,18 @@
 # Change Log
 
+## [Unreleased]
+
+### new features
+* Tag changes apply when the settings are saved, without reloading the window (ported from [Parth2031/Colorful-Comments#22](https://github.com/Parth2031/Colorful-Comments/pull/22) by @AbbaraS)
+* Optional `textDecoration`, `border`, `borderRadius`, `overviewRulerColor` and `overviewRulerLane` settings for each tag (same PR)
+
+### new languages
+* Luau (luau)
+* Structured Text / Siemens SCL (st)
+
+### for contributors
+* The generator scripts write LF and UTF-8 on Windows too
+
 ## [0.8.0]
  
 ### new features

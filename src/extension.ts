@@ -13,15 +13,19 @@ export function activate(context: vscode.ExtensionContext)
 
 	let updateDecorations = function (useHash = false)
 	{
-		if (!activeEditor) return;
+		if (activeEditor) decorate(activeEditor);
+	};
 
+	// Highlights one editor, using the language last passed to parser.SetRegex
+	function decorate(editor: vscode.TextEditor)
+	{
 		if (!parser.supportedLanguage) return;
 
-		parser.FindSingleLineComments(activeEditor);
-		parser.FindBlockComments(activeEditor);
-		parser.FindJSDocComments(activeEditor);
-		parser.ApplyDecorations(activeEditor);
-	};
+		parser.FindSingleLineComments(editor);
+		parser.FindBlockComments(editor);
+		parser.FindJSDocComments(editor);
+		parser.ApplyDecorations(editor);
+	}
 
 	if (vscode.window.activeTextEditor)
 	{
@@ -50,6 +54,35 @@ export function activate(context: vscode.ExtensionContext)
 			triggerUpdateDecorations();
 		}
 	}, null, context.subscriptions);
+
+	// Apply tag changes as soon as settings are saved, without a window reload
+	vscode.workspace.onDidChangeConfiguration( async event =>
+	{
+		if (!event.affectsConfiguration('colorful-comments-refreshed')) return;
+
+		parser.ReloadSettings();
+		repaintVisibleEditors();
+
+		// Notebook cells get a parser each, built with the old settings: start them afresh
+		jupyterParser.clearDecorations();
+		const notebook = vscode.window.activeNotebookEditor?.notebook;
+		if (notebook?.notebookType === 'jupyter') {
+			await jupyterParser.parseNotebook(notebook);
+		}
+	}, null, context.subscriptions);
+
+	// Covers every visible editor, as the active one is often the settings file itself
+	function repaintVisibleEditors()
+	{
+		for (const editor of vscode.window.visibleTextEditors)
+		{
+			parser.SetRegex(editor.document.languageId);
+			decorate(editor);
+		}
+
+		// The parser is shared, so point it back at the active editor's language
+		if (activeEditor) parser.SetRegex(activeEditor.document.languageId);
+	}
 
 	var timeout: NodeJS.Timer;
 

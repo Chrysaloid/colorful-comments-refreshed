@@ -150,7 +150,7 @@ contributes:
         default: false
       colorful-comments-refreshed.tags:
         type: array
-        description: Tags which are used to color the comments. Changes require a restart of VS Code to take effect. Set 'isRegex' to true to use regex patterns instead of literal strings.
+        description: Tags which are used to color the comments. Changes apply when settings are saved. Set 'isRegex' to true to use regex patterns instead of literal strings.
         items:
           type: object
           properties:
@@ -170,6 +170,22 @@ contributes:
               type: boolean
               description: "When true, the tag is treated as a regex pattern. Use capture group (parentheses) to color only the captured portion. If no capture group is present, the entire match is colored."
               default: false
+            overviewRulerColor:
+              type: string
+              description: A color to also mark the tag's comments with in the overview ruler, beside the scrollbar
+            overviewRulerLane:
+              type: string
+              enum: [left, center, right, full]
+              description: Where the overview ruler mark goes; needs overviewRulerColor
+            textDecoration:
+              type: string
+              description: "A CSS text-decoration value, e.g. 'underline wavy #FF2D00'; strikethrough is added to it"
+            border:
+              type: string
+              description: "A CSS border value drawn around the comment, e.g. '1px solid #5D8584'"
+            borderRadius:
+              type: string
+              description: "A CSS border-radius value for the border or background, e.g. '3px'"
         default:
           - tag: '!'
             color: '#FF2D00'
