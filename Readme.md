@@ -276,6 +276,9 @@ just compile           # generate package.json + languageConfig.ts, then tsc + e
 just package           # compile + produce .vsix in vsix/
 ```
 
+On Windows, where these recipes need a POSIX shell, `python scripts/build_and_install.py` regenerates
+the files, packages the .vsix and installs it into VSCode (its docstring has the details).
+
 ### Scripts
 
 All scripts live in `scripts/` and are called through `just` recipes, but can also be run standalone.

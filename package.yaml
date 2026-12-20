@@ -2,16 +2,18 @@ name: colorful-comments-refreshed
 displayName: Colorful Comments Refreshed
 icon: icon.png
 description: Improve and Enhance your code and make it attractive by adding Colorful Comments
-version: 0.8.0
-publisher: AllemandInstable
+version: 0.8.1
+# Our own publisher, so that the Marketplace's AllemandInstable.colorful-comments-refreshed never
+# replaces this build; installed from a .vsix by scripts/build_and_install.py
+publisher: Chrysaloid
 author:
   name: Allemand Instable
-homepage: https://github.com/allemand-instable/colorful-comments-refreshed/master/README.md
+homepage: https://github.com/Chrysaloid/colorful-comments-refreshed/blob/my-changes/Readme.md
 license: SEE LICENSE IN LICENSE.md
 repository:
   type: git
-  url: https://github.com/allemand-instable/colorful-comments-refreshed
-bugs: https://github.com/allemand-instable/colorful-comments-refreshed/issues
+  url: https://github.com/Chrysaloid/colorful-comments-refreshed
+bugs: https://github.com/Chrysaloid/colorful-comments-refreshed/issues
 engines:
   vscode: ^1.98.0
 categories:
@@ -232,8 +234,10 @@ scripts:
   gen-ts: command -v just >/dev/null 2>&1 && just gen-ts || python3 scripts/gen_ts_language_config.py
   gen-implemented-languages: python3 scripts/gen_implemented_languages.py package.yaml implemented_languages.md
   compile: command -v just >/dev/null 2>&1 && just compile || (python3 scripts/convert_packages_yaml.py package.yaml package.json && python3 scripts/gen_ts_language_config.py && python3 scripts/gen_implemented_languages.py package.yaml implemented_languages.md && tsc -p ./)
-  # vsce expects `vscode:prepublish` when packaging from npm; keep it delegating to compile
-  vscode:prepublish: npm run compile
+  # vsce runs `vscode:prepublish` when packaging. Only tsc: the generated files are committed,
+  # and `compile` needs a POSIX shell and a python3 with pyyaml, which Windows lacks
+  # (scripts/build_and_install.py regenerates them there first)
+  vscode:prepublish: tsc -p ./
   lint: eslint src --ext ts
   watch: tsc -watch -p ./
   pretest: npm run compile && npm run lint

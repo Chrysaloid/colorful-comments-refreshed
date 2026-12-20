@@ -3,18 +3,18 @@
   "displayName": "Colorful Comments Refreshed",
   "icon": "icon.png",
   "description": "Improve and Enhance your code and make it attractive by adding Colorful Comments",
-  "version": "0.8.0",
-  "publisher": "AllemandInstable",
+  "version": "0.8.1",
+  "publisher": "Chrysaloid",
   "author": {
     "name": "Allemand Instable"
   },
-  "homepage": "https://github.com/allemand-instable/colorful-comments-refreshed/master/README.md",
+  "homepage": "https://github.com/Chrysaloid/colorful-comments-refreshed/blob/my-changes/Readme.md",
   "license": "SEE LICENSE IN LICENSE.md",
   "repository": {
     "type": "git",
-    "url": "https://github.com/allemand-instable/colorful-comments-refreshed"
+    "url": "https://github.com/Chrysaloid/colorful-comments-refreshed"
   },
-  "bugs": "https://github.com/allemand-instable/colorful-comments-refreshed/issues",
+  "bugs": "https://github.com/Chrysaloid/colorful-comments-refreshed/issues",
   "engines": {
     "vscode": "^1.98.0"
   },
@@ -280,7 +280,7 @@
     "gen-ts": "command -v just >/dev/null 2>&1 && just gen-ts || python3 scripts/gen_ts_language_config.py",
     "gen-implemented-languages": "python3 scripts/gen_implemented_languages.py package.yaml implemented_languages.md",
     "compile": "command -v just >/dev/null 2>&1 && just compile || (python3 scripts/convert_packages_yaml.py package.yaml package.json && python3 scripts/gen_ts_language_config.py && python3 scripts/gen_implemented_languages.py package.yaml implemented_languages.md && tsc -p ./)",
-    "vscode:prepublish": "npm run compile",
+    "vscode:prepublish": "tsc -p ./",
     "lint": "eslint src --ext ts",
     "watch": "tsc -watch -p ./",
     "pretest": "npm run compile && npm run lint",
