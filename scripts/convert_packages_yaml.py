@@ -31,17 +31,18 @@ def convert(yaml_path: str, json_path: str, verify: bool = True) -> None:
         print(f"Error: {yp} not found", file=sys.stderr)
         sys.exit(1)
 
-    with open(yp) as f:
+    with open(yp, encoding="utf-8") as f:
         data = yaml.safe_load(f)
 
-    with open(jp, "w") as f:
+    # newline="\n": LF on Windows too, as in the repository
+    with open(jp, "w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
         f.write("\n")
 
     print(f"✓ written {jp}")
 
     if verify:
-        with open(jp) as f:
+        with open(jp, encoding="utf-8") as f:
             roundtrip = json.load(f)
 
         original = set(keys_structure(data))

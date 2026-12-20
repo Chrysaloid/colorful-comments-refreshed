@@ -104,7 +104,7 @@ def main():
 
     langs = extract_languages(events, include_notebooks=False)
     content = render_markdown(langs)
-    out_path.write_text(content, encoding="utf-8")
+    out_path.write_text(content, encoding="utf-8", newline="\n")  # LF on Windows too
     print(f"Wrote {len(langs)} languages to {out_path}")
 
 

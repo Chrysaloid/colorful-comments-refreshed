@@ -35,7 +35,7 @@ TS_FOOTER = "};\n"
 def main() -> None:
     print("———————— [gen_ts_language_config] ————————")
 
-    with open(SRC) as f:
+    with open(SRC, encoding="utf-8") as f:
         yaml_data = yaml.safe_load(f)
 
     json_body = json.dumps({"language": yaml_data["language"]}, indent=4)
@@ -45,7 +45,8 @@ def main() -> None:
     inner_lines = json_body.splitlines()[1:-1]
     inner = "\n".join(inner_lines)
 
-    with open(DST, "w") as f:
+    # newline="\n": LF on Windows too, as in the repository
+    with open(DST, "w", encoding="utf-8", newline="\n") as f:
         f.write(TS_HEADER)
         f.write(inner)
         f.write("\n")
